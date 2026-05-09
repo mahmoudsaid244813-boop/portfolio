@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - Contact</title>
+    <link rel="stylesheet" href="mystyle.css">
+<style>
+    
+header {
+    background-color:#30336b; 
+    color: white;
+    padding: 20px 40px;
+}
+footer {
+    background-color: #30336b;
+    color: white;
+    text-align: right;
+     padding: 15px 40px;
+
+        position: relative;
+}
+</style>
+</head>
+<body>
+
+    <header>
+        <h1>My Portfolio</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="contact-section">
+                <h2>Contact Me</h2>
+                <form id="myform">
+                    <input type="text" id="text" placeholder="Enter your name" required>
+                    <input type="email" id="mail" placeholder="Enter your email" required>
+                    <textarea id="msg" placeholder="Write your message" rows="4" required></textarea>
+                    
+                    <button type="submit">Send</button>
+                </form>
+                <p id="err" style="color: red; margin-top: 10px;"></p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026</p>
+    </footer>
+
+    <script>
+        document.getElementById('myform').addEventListener('submit', function(event) {
+            
+            let email = document.getElementById('mail').value;
+            let message = document.getElementById('msg').value;
+            let error = document.getElementById('err');
+
+            
+            if (!email.endsWith("@azhar.edu.eg")) {
+                event.preventDefault(); 
+                error.innerText = "Error: Email must end with @azhar.edu.eg";
+                return;
+            }
+
+
+            if (message.length < 8) {
+                event.preventDefault(); 
+                error.innerText = "Error: Message must be at least 8 characters long.";
+                return;
+            }
+
+                        alert("تم التحقق بنجاح! سيتم الإرسال الآن.");
+        });
+    </script>
+
+</body>
+</html>
